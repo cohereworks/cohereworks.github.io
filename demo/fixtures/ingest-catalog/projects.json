@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "demo fixture",
+  "projects": [
+    {
+      "order": 10,
+      "repository": "example-org/aurora",
+      "schemaVersion": 1,
+      "slug": "aurora",
+      "title": "Aurora Replay",
+      "summary": "Hand-written bootstrap entry for Aurora Replay.",
+      "kind": "tool",
+      "status": {
+        "state": "seed",
+        "label": "Seed"
+      },
+      "tags": [
+        "fixture"
+      ],
+      "source": {
+        "kind": "bootstrap"
+      }
+    },
+    {
+      "order": 20,
+      "repository": "example-org/borealis",
+      "schemaVersion": 1,
+      "slug": "borealis",
+      "title": "Borealis Proofs",
+      "summary": "Hand-written bootstrap entry for Borealis Proofs.",
+      "kind": "tool",
+      "status": {
+        "state": "seed",
+        "label": "Seed"
+      },
+      "tags": [
+        "fixture"
+      ],
+      "source": {
+        "kind": "bootstrap"
+      }
+    },
+    {
+      "order": 30,
+      "repository": "example-org/cinder",
+      "schemaVersion": 1,
+      "slug": "cinder",
+      "title": "Cinder Workbench",
+      "summary": "Hand-written bootstrap entry for Cinder Workbench.",
+      "kind": "tool",
+      "status": {
+        "state": "seed",
+        "label": "Seed"
+      },
+      "tags": [
+        "fixture"
+      ],
+      "source": {
+        "kind": "bootstrap"
+      }
+    },
+    {
+      "order": 40,
+      "repository": "example-org/delta",
+      "schemaVersion": 1,
+      "slug": "delta",
+      "title": "Delta Protocol",
+      "summary": "Hand-written bootstrap entry for Delta Protocol.",
+      "kind": "tool",
+      "status": {
+        "state": "seed",
+        "label": "Seed"
+      },
+      "tags": [
+        "fixture"
+      ],
+      "source": {
+        "kind": "bootstrap"
+      }
+    }
+  ]
+}

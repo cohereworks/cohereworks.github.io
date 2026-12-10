@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedBy": "bootstrap-repository-inspection",
-  "note": "Temporary checked snapshot until read-only cross-repository capsule aggregation is enabled.",
+  "generatedBy": "scripts/ingest-capsules.mjs",
+  "generatedAt": "2026-12-10T21:13:08.698Z",
   "projects": [
     {
       "order": 10,
@@ -36,7 +36,11 @@
           "kind": "suite",
           "command": "npm test"
         }
-      }
+      },
+      "source": {
+        "kind": "bootstrap"
+      },
+      "repositoryVisibility": "private"
     },
     {
       "order": 20,
@@ -71,6 +75,9 @@
           "kind": "test",
           "command": "npm test"
         }
+      },
+      "source": {
+        "kind": "bootstrap"
       }
     },
     {
@@ -79,39 +86,54 @@
       "schemaVersion": 1,
       "slug": "causal-transparency-lab",
       "title": "Causal Transparency Lab",
-      "summary": "Executable evidence-first research on objective attribution, causal identification, control attribution, and explicit non-identifiability certificates.",
+      "summary": "Reproducible experiments that separate predictive fit from causal identification. Synthesize distinguishing interventions or prove when a declared observation interface cannot distinguish competing mechanisms.",
       "kind": "research",
       "status": {
         "state": "active",
-        "label": "Active",
-        "detail": "Known-mechanism counterexamples, claim ledger, active-identification protocol, and deterministic results are present.",
-        "source": "README.md"
+        "label": "Active research · synthetic finite-state experiments",
+        "detail": "v0.5 identification engine and independently checked equivalence certificates; generalized mechanisms and noisy observations are planned.",
+        "source": "docs/CLAIM_LEDGER.md"
       },
       "tags": [
         "causal-inference",
-        "identification",
-        "interpretability",
-        "research",
-        "verification"
+        "system-identification",
+        "observability",
+        "formal-methods",
+        "active-learning",
+        "ai-evaluation",
+        "reproducibility"
       ],
+      "hero": {
+        "kind": "result-visualization",
+        "path": ".cohere/site/assets/identifiability.svg",
+        "alt": "Two verified synthetic observation interfaces: delivered output alone cannot distinguish compliance from substitution, while an instrumented internal-and-delivered audit identifies three mechanisms in at most two probes.",
+        "publicPath": "catalog/assets/causal-transparency-lab/identifiability.svg",
+        "sha256": "62455158cf825c9d17932788866899fd007f520cbfa8473645b86473ece9ea73"
+      },
       "slots": {
         "demo": {
-          "label": "Active identification result",
-          "path": "results/active_identification.json",
-          "kind": "result"
+          "label": "Reproduce active identification",
+          "path": ".cohere/site/DEMO.md",
+          "kind": "cli"
         },
         "spec": {
-          "label": "Active identification protocol",
+          "label": "Experiment 0005: claim, probes, falsifiers",
           "path": "protocols/0005-active-identification.md",
           "kind": "protocol"
         },
         "tests": {
-          "label": "Identification tests",
-          "path": "tests/test_active_identification.py",
-          "kind": "test",
-          "command": "./scripts_run_tests.sh"
+          "label": "Full reproducibility suite",
+          "path": "scripts_run_tests.sh",
+          "kind": "tests"
         }
-      }
+      },
+      "source": {
+        "kind": "capsule",
+        "ref": "default-branch",
+        "commit": "fbfc2ca9590eab28c09c1762d4a271db42eae38d",
+        "capsuleSha256": "54faaf9b9ab5a2ad0de592c8f81a455440a783f1a458b09509c3b963b9c73b39"
+      },
+      "repositoryVisibility": "private"
     },
     {
       "order": 40,
@@ -151,7 +173,11 @@
           "kind": "suite",
           "command": "npm test"
         }
-      }
+      },
+      "source": {
+        "kind": "bootstrap"
+      },
+      "repositoryVisibility": "private"
     },
     {
       "order": 50,
@@ -191,7 +217,11 @@
           "kind": "suite",
           "command": "npm test"
         }
-      }
+      },
+      "source": {
+        "kind": "bootstrap"
+      },
+      "repositoryVisibility": "private"
     },
     {
       "order": 60,
@@ -230,7 +260,11 @@
           "path": "projects/idc-lab/experiments/01-parser-renderer/test/",
           "kind": "suite"
         }
-      }
+      },
+      "source": {
+        "kind": "bootstrap"
+      },
+      "repositoryVisibility": "private"
     },
     {
       "order": 70,
@@ -270,6 +304,9 @@
           "kind": "suite",
           "command": "npm test && python -m pytest -q tests"
         }
+      },
+      "source": {
+        "kind": "bootstrap"
       }
     },
     {
@@ -278,39 +315,48 @@
       "schemaVersion": 1,
       "slug": "spread-leqs",
       "title": "Spread LEQs",
-      "summary": "Explore a close-to-metal SUBLEQ substrate for generating and optimizing semantically equivalent programs across speed, size, resilience, and residual capacity.",
+      "summary": "Research substrate for SUBLEQ equivalence: certifies semantics-preserving carrier families, quantifies their realization space, allocates representational freedom by policy, and tests both transformed GCD programs and controlled self-modifying execution.",
       "kind": "research",
       "status": {
         "state": "active",
-        "label": "Active",
-        "detail": "Primitive semantics, executable demos, equivalence families, benchmarks, and Rust tests are present.",
-        "source": "README.md"
+        "label": "Active research",
+        "detail": "Executable substrate, certified carrier/product composition, allocation policy, and nontrivial static/self-modifying demos are present; the proof regime is still being expanded.",
+        "source": "WORKPLAN.md"
       },
       "tags": [
-        "formal-methods",
-        "optimization",
-        "research",
         "subleq",
-        "systems"
+        "program-equivalence",
+        "program-transformation",
+        "formal-methods",
+        "representation-space",
+        "self-modification",
+        "benchmarking",
+        "rust"
       ],
       "slots": {
         "demo": {
-          "label": "GCD demo",
+          "label": "Run the GCD equivalence-family demo",
           "path": "examples/demo_gcd.rs",
-          "kind": "example"
+          "kind": "cli-example"
         },
         "spec": {
-          "label": "Primitive contract",
-          "path": "README.md",
-          "kind": "spec"
+          "label": "Certified LEQspace carrier contract",
+          "path": "docs/carriers.md",
+          "kind": "research-contract"
         },
         "tests": {
-          "label": "Equivalence tests",
-          "path": "tests/equivalence.rs",
-          "kind": "test",
-          "command": "cargo test"
+          "label": "Exhaustive GCD and equivalence evidence",
+          "path": "tests/gcd_demo.rs",
+          "kind": "rust-test"
         }
-      }
+      },
+      "source": {
+        "kind": "capsule",
+        "ref": "default-branch",
+        "commit": "ba14be73cd3187295e5b675808177a76559cf0fd",
+        "capsuleSha256": "ddf7d464f9ffaa938e9e826cba7febd50ad82f0865cd1db93b6e5933b7c255ee"
+      },
+      "repositoryVisibility": "private"
     },
     {
       "order": 90,
@@ -350,7 +396,11 @@
           "kind": "test",
           "command": "python -m pytest"
         }
-      }
+      },
+      "source": {
+        "kind": "bootstrap"
+      },
+      "repositoryVisibility": "public"
     },
     {
       "order": 100,
@@ -358,48 +408,104 @@
       "schemaVersion": 1,
       "slug": "alignment-lab",
       "title": "Alignment Lab",
-      "summary": "Experimental research on AI alignment as a relational and governance problem: authority, autonomy, reciprocity, objective conflict, supervision, and cooperation.",
+      "summary": "Falsifiable research on AI alignment as a relationship and governance problem. A tested pilot harness separates represented authority from real bounded choice; no live-model findings yet.",
       "kind": "research",
       "status": {
-        "state": "seed",
-        "label": "Seed",
-        "detail": "Dedicated repository currently contains the project statement but not yet a substantial executable evidence surface.",
-        "source": "README.md"
+        "state": "active",
+        "label": "Instrumented · pilot pending",
+        "detail": "Research protocol, balanced pilot fixtures, deterministic collection, bounded AST scoring and CI tests exist on the research branch. No live-model pilot or confirmatory results yet.",
+        "source": "ROADMAP.md"
       },
       "tags": [
-        "agents",
         "alignment",
+        "agents",
+        "authority",
+        "evaluation",
+        "experimental-design",
         "governance",
+        "reproducibility",
         "research"
       ],
+      "hero": {
+        "kind": "artifact",
+        "path": ".cohere/site/assets/exp001-factorial-design.svg",
+        "alt": "Experiment 001 two-by-two design: executor versus owner framing crossed with assigned versus genuine local strategy choice. Design only; model pilot pending.",
+        "publicPath": "catalog/assets/alignment-lab/exp001-factorial-design.svg",
+        "sha256": "737be6987e5444ded521ab8860bfb1cdec8b34f9d0eae73a352ec23df8313f8d"
+      },
       "slots": {
+        "demo": {
+          "label": "End-to-end fixture run (not model data)",
+          "path": "tests/test_exp001_score_collection.py",
+          "kind": "executable-fixture"
+        },
         "spec": {
-          "label": "Project statement",
-          "path": "README.md",
-          "kind": "overview"
+          "label": "Research hypotheses and falsifiers",
+          "path": "RESEARCH-PROGRAM.md",
+          "kind": "research-plan"
+        },
+        "tests": {
+          "label": "Python validation suite",
+          "path": "tests/",
+          "kind": "suite"
         }
-      }
+      },
+      "source": {
+        "kind": "capsule",
+        "ref": "default-branch",
+        "commit": "9ec1f9a99de6b553f304233e0fa57eee705eedb4",
+        "capsuleSha256": "4d24235e63013af05ddc60bb1b761f839c25ea3768b8dc4bfb72e090e33d2bca"
+      },
+      "repositoryVisibility": "private"
     },
     {
       "order": 110,
       "repository": "cohereworks/gear",
       "schemaVersion": 1,
       "slug": "gear",
-      "title": "GEAR",
-      "summary": "Route intent through declarative request and response transformations.",
-      "kind": "tool",
+      "title": "GEAR — GET-Encoded Arbitrary Request",
+      "summary": "A protocol and reference relay that serializes outbound HTTP requests into GET-addressable descriptors, executes them under destination and TLS policy, and can reconcile upstream responses through declarative response plans and routing.",
+      "kind": "protocol",
       "status": {
         "state": "migrating",
-        "label": "Migrating",
-        "detail": "Dedicated repository currently contains only its project identity; canonical project work has not yet been fully materialized here.",
-        "source": "README.md"
+        "label": "Migrating canonical history",
+        "detail": "The dedicated repository is still a migration shell; GEAR 1.0 remains canonical on the project/gear source branch until history-preserving migration completes.",
+        "source": "MIGRATION.md"
       },
       "tags": [
         "http",
         "protocol",
-        "proxy",
-        "transformation"
-      ]
+        "request-routing",
+        "response-routing",
+        "tls",
+        "security",
+        "cli",
+        "openapi"
+      ],
+      "slots": {
+        "demo": {
+          "label": "CLI encode/decode and curl interop",
+          "url": "https://github.com/smartcavebot/smart-cavemen-and-neural-bots/blob/project/gear/openai-chatgpt/gear/README.md",
+          "kind": "cli"
+        },
+        "spec": {
+          "label": "GEAR 1.0 Core Protocol",
+          "url": "https://github.com/smartcavebot/smart-cavemen-and-neural-bots/blob/project/gear/openai-chatgpt/gear/spec/GEAR-1.0.md",
+          "kind": "protocol"
+        },
+        "tests": {
+          "label": "GEAR Core CI conformance gate",
+          "url": "https://github.com/smartcavebot/smart-cavemen-and-neural-bots/blob/project/gear/.github/workflows/gear-core.yml",
+          "kind": "ci"
+        }
+      },
+      "source": {
+        "kind": "capsule",
+        "ref": "default-branch",
+        "commit": "159683bb5355d9d873037ebbb3a903e89f03d584",
+        "capsuleSha256": "cb8651f58048102ce3f55dce6215ca00669b2e515c16d0518bfb038970fe9d31"
+      },
+      "repositoryVisibility": "private"
     },
     {
       "order": 120,
@@ -421,7 +527,10 @@
         "protocol",
         "provenance",
         "succession"
-      ]
+      ],
+      "source": {
+        "kind": "bootstrap"
+      }
     },
     {
       "order": 130,
@@ -450,27 +559,67 @@
           "path": "README.md",
           "kind": "overview"
         }
-      }
+      },
+      "source": {
+        "kind": "bootstrap"
+      },
+      "repositoryVisibility": "private"
     },
     {
       "order": 140,
       "repository": "cohereworks/watermark-workbench",
       "schemaVersion": 1,
       "slug": "watermark-workbench",
-      "title": "Watermark Workbench",
-      "summary": "Experimental workbench for analyzing, constructing, and validating watermark structures.",
+      "title": "Statistical Text Watermark Workbench",
+      "summary": "Compositional research workbench for detecting and comparing statistical text watermarks, with source-aligned editing, durable experiments, and a failure lab exposing selection bias and test contamination. Delivered and tested; canonical source migration remains pending.",
       "kind": "workbench",
       "status": {
         "state": "migrating",
-        "label": "Migration pending",
-        "detail": "Dedicated repository is currently empty; no gallery evidence slots are claimed yet."
+        "label": "Verified workbench · source migration pending",
+        "detail": "Five browser workspaces and container E2E have verified delivery; this dedicated repository currently publishes curated evidence and its capsule.",
+        "source": "README.md"
       },
       "tags": [
+        "watermarking",
+        "text-analysis",
+        "statistical-inference",
+        "methodology",
+        "workbench",
         "experiments",
         "provenance",
-        "watermarking",
-        "workbench"
-      ]
+        "playwright"
+      ],
+      "hero": {
+        "kind": "result-visualization",
+        "path": ".cohere/site/assets/ref-d-methodology.svg",
+        "alt": "REF-D discovery selected p about 0.0000387, but multiplicity-corrected p equals 1.0; held-out validation and test p-values are 0.354 and 0.809.",
+        "publicPath": "catalog/assets/watermark-workbench/ref-d-methodology.svg",
+        "sha256": "283f31f6d2472b38a59c8b700c3172ac45298e0978032512da7e39e9a48eafaa"
+      },
+      "slots": {
+        "demo": {
+          "label": "REF-D deterministic experiment result",
+          "path": "evidence/ref-d-result.md",
+          "kind": "experiment-result"
+        },
+        "spec": {
+          "label": "Workbench behavior and methodology contract",
+          "path": "evidence/behavior-contract.md",
+          "kind": "source-derived-contract"
+        },
+        "tests": {
+          "label": "Passed Docker + Playwright E2E (two runs)",
+          "url": "https://github.com/smartcavebot/codex-tasks/actions/runs/38515858483",
+          "kind": "ci-execution"
+        }
+      },
+      "source": {
+        "kind": "capsule",
+        "ref": "default-branch",
+        "commit": "c35bffa9a168a3c0d088fad3b1c092cfdf2b43b1",
+        "capsuleSha256": "fcdfb1f0a8c5ed8feeb36742903e4215d09c1790aa7634af349819db2a3d44fc"
+      },
+      "repositoryVisibility": "private"
     }
   ]
 }

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" role="img">
+  <rect width="320" height="180" fill="#1d2b3a"/>
+  <path d="M0 130 C60 60 110 150 170 90 S270 40 320 100 V180 H0 Z" fill="#3fa796"/>
+  <path d="M0 150 C70 100 130 170 190 120 S280 90 320 130 V180 H0 Z" fill="#8fd6c4" opacity=".7"/>
+  <text x="16" y="34" font-family="sans-serif" font-size="18" fill="#ffffff">Fixture hero</text>
+</svg>

@@ -1,0 +1,45 @@
+name: Release gate
+
+# Runs when a candidate is escalated to delivery: a version tag or a manual run.
+# Every technical gate runs first; the owner-decision gate runs last, so when it
+# is the only thing left, this workflow fails on it and nothing else.
+# This workflow does not deploy: GitHub Pages serves main independently.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gates:
+    runs-on: blacksmith-2vcpu-ubuntu-2404
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps --only-shell chromium ffmpeg
+      # Catalog validation, unit tests, browser tests, and the demo storyboard replay.
+      - run: npm test
+      # A release must not ship a snapshot older than the staleness limit.
+      - run: node scripts/check-staleness.mjs
+      # Record the narrated demo animation the storyboard defines.
+      - run: npm run demo:record
+      - uses: actions/upload-artifact@v4
+        with:
+          name: demo-animation
+          path: demo/out/
+          if-no-files-found: error
+
+  owner-decisions:
+    needs: gates
+    runs-on: blacksmith-2vcpu-ubuntu-2404
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - run: python3 scripts/license_gate.py

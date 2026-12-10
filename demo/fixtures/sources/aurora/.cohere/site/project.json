@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "slug": "aurora",
+  "title": "Aurora Replay",
+  "summary": "Fixture project with every showcase slot filled: a hero image, a demo, a specification, and a test suite.",
+  "kind": "tool",
+  "status": {
+    "state": "active",
+    "label": "Active",
+    "detail": "Capture and replay are covered by tests.",
+    "source": "README.md"
+  },
+  "tags": [
+    "browser",
+    "provenance",
+    "replay"
+  ],
+  "hero": {
+    "kind": "ui-snapshot",
+    "path": ".cohere/site/assets/aurora.svg",
+    "alt": "Fixture hero image: layered teal waves on a dark blue field."
+  },
+  "slots": {
+    "demo": {
+      "label": "Interactive replay viewer",
+      "path": "demo/index.html",
+      "kind": "html"
+    },
+    "spec": {
+      "label": "Replay contract",
+      "path": "docs/SPEC.md",
+      "kind": "spec"
+    },
+    "tests": {
+      "label": "Replay test suite",
+      "path": "tests/",
+      "kind": "suite",
+      "command": "npm test"
+    }
+  }
+}

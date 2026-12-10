@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "capsulePath": ".cohere/site/project.json",
+  "repositories": [
+    "example-org/aurora",
+    "example-org/borealis",
+    "example-org/cinder",
+    "example-org/delta"
+  ]
+}

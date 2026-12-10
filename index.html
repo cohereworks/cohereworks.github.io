@@ -9,6 +9,7 @@
   <script type="module" src="assets/gallery.js"></script>
 </head>
 <body>
+<a class="skip-link" href="#projects-title">Skip to projects</a>
 <main>
   <header class="site-header">
     <div>
@@ -23,8 +24,8 @@
 
   <section aria-labelledby="projects-title">
     <div class="section-heading">
-      <h2 id="projects-title">Projects</h2>
-      <span class="result-count" id="result-count" aria-live="polite">14 projects</span>
+      <h2 id="projects-title" tabindex="-1">Projects</h2>
+      <span class="result-count" id="result-count" role="status" aria-live="polite"></span>
     </div>
 
     <div class="gallery-controls">
@@ -32,8 +33,11 @@
         <summary>Filter projects</summary>
         <div class="filter-body">
           <p class="filter-note">Select tags to narrow the gallery. Multiple selections must all match.</p>
-          <fieldset class="tag-cloud" id="tag-cloud" aria-label="Project tags"></fieldset>
-          <div class="filter-actions"><button class="text-button" id="clear-filters" type="button">Clear filters</button></div>
+          <fieldset class="tag-cloud-set" id="tag-cloud">
+            <legend class="visually-hidden">Project tags</legend>
+            <div class="tag-cloud" id="tag-cloud-items"></div>
+          </fieldset>
+          <div class="filter-actions"><button class="text-button" id="clear-filters" type="button" hidden>Clear filters</button></div>
         </div>
       </details>
 
@@ -48,8 +52,19 @@
     </div>
 
     <p class="loading" id="gallery-loading">Loading project catalog…</p>
+    <noscript>
+      <style>#gallery-loading, .gallery-controls, .catalog-snapshot { display: none; }</style>
+      <p class="notice">The gallery needs JavaScript to render. The same information is available as plain data in <a href="catalog/projects.json">catalog/projects.json</a> and on <a href="https://github.com/cohereworks">github.com/cohereworks</a>.</p>
+    </noscript>
+    <div class="notice" id="gallery-error" role="alert" hidden>
+      <p>The project catalog could not be loaded. Reload the page to try again, or browse the projects on <a href="https://github.com/cohereworks">github.com/cohereworks</a>.</p>
+    </div>
     <div class="project-grid" id="project-grid"></div>
-    <div class="empty-state" id="empty-state" data-visible="false">No project matches all selected tags.</div>
+    <div class="empty-state" id="empty-state" data-visible="false">
+      <p id="empty-message">No project matches all selected tags.</p>
+      <button class="text-button" id="empty-clear" type="button">Clear filters</button>
+    </div>
+    <p class="catalog-snapshot"><span id="catalog-snapshot"></span> Cards are a projection of project-owned capsules; see the <a href="https://github.com/cohereworks/cohereworks.github.io/blob/main/PROJECT-CAPSULE.md">capsule contract</a> and the <a href="https://github.com/cohereworks/cohereworks.github.io/blob/main/catalog/SNAPSHOT.md">snapshot provenance</a>.</p>
   </section>
 
   <section aria-labelledby="principles-title">

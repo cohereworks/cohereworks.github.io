@@ -4,25 +4,73 @@
   "title": "COHERE project capsule v1",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schemaVersion", "slug", "title", "summary", "kind", "status", "tags"],
+  "required": [
+    "schemaVersion",
+    "slug",
+    "title",
+    "summary",
+    "kind",
+    "status",
+    "tags"
+  ],
   "properties": {
-    "schemaVersion": { "const": 1 },
-    "slug": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
-    "title": { "type": "string", "minLength": 1, "maxLength": 100 },
-    "summary": { "type": "string", "minLength": 1, "maxLength": 320 },
+    "schemaVersion": {
+      "const": 1
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 320
+    },
     "kind": {
       "type": "string",
-      "enum": ["research", "tool", "protocol", "workbench", "library", "infrastructure"]
+      "enum": [
+        "research",
+        "tool",
+        "protocol",
+        "workbench",
+        "library",
+        "infrastructure"
+      ]
     },
     "status": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["state"],
+      "required": [
+        "state"
+      ],
       "properties": {
-        "state": { "enum": ["seed", "migrating", "active", "paused", "archived"] },
-        "label": { "type": "string", "maxLength": 80 },
-        "detail": { "type": "string", "maxLength": 240 },
-        "source": { "type": "string", "minLength": 1 }
+        "state": {
+          "enum": [
+            "seed",
+            "migrating",
+            "active",
+            "paused",
+            "archived"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "detail": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!/)(?!.*(^|/)\\.\\.(/|$))[^\\\\]+$"
+        }
       }
     },
     "tags": {
@@ -30,25 +78,52 @@
       "minItems": 1,
       "maxItems": 12,
       "uniqueItems": true,
-      "items": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" }
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+      }
     },
     "hero": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["kind", "path", "alt"],
+      "required": [
+        "kind",
+        "path",
+        "alt"
+      ],
       "properties": {
-        "kind": { "enum": ["ui-snapshot", "architecture-diagram", "result-visualization", "artifact"] },
-        "path": { "type": "string", "minLength": 1 },
-        "alt": { "type": "string", "minLength": 1, "maxLength": 220 }
+        "kind": {
+          "enum": [
+            "ui-snapshot",
+            "architecture-diagram",
+            "result-visualization",
+            "artifact"
+          ]
+        },
+        "path": {
+          "type": "string",
+          "pattern": "^\\.cohere/site/assets/[A-Za-z0-9][A-Za-z0-9._-]*\\.(svg|png|jpg|jpeg|webp)$"
+        },
+        "alt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 220
+        }
       }
     },
     "slots": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "demo": { "$ref": "#/$defs/slot" },
-        "spec": { "$ref": "#/$defs/slot" },
-        "tests": { "$ref": "#/$defs/testSlot" }
+        "demo": {
+          "$ref": "#/$defs/slot"
+        },
+        "spec": {
+          "$ref": "#/$defs/slot"
+        },
+        "tests": {
+          "$ref": "#/$defs/testSlot"
+        }
       }
     }
   },
@@ -56,26 +131,83 @@
     "slot": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["label"],
+      "required": [
+        "label"
+      ],
       "properties": {
-        "label": { "type": "string", "minLength": 1, "maxLength": 80 },
-        "path": { "type": "string", "minLength": 1 },
-        "url": { "type": "string", "format": "uri" },
-        "kind": { "type": "string", "maxLength": 40 }
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!/)(?!.*(^|/)\\.\\.(/|$))[^\\\\]+$"
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https?://[^\\s]+$"
+        },
+        "kind": {
+          "type": "string",
+          "maxLength": 40
+        }
       },
       "anyOf": [
-        { "required": ["path"] },
-        { "required": ["url"] }
+        {
+          "required": [
+            "path"
+          ]
+        },
+        {
+          "required": [
+            "url"
+          ]
+        }
       ]
     },
     "testSlot": {
-      "allOf": [
-        { "$ref": "#/$defs/slot" },
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!/)(?!.*(^|/)\\.\\.(/|$))[^\\\\]+$"
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https?://[^\\s]+$"
+        },
+        "kind": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "command": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        }
+      },
+      "anyOf": [
         {
-          "type": "object",
-          "properties": {
-            "command": { "type": "string", "maxLength": 240 }
-          }
+          "required": [
+            "path"
+          ]
+        },
+        {
+          "required": [
+            "url"
+          ]
         }
       ]
     }

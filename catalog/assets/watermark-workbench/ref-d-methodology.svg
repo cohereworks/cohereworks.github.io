@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="690" viewBox="0 0 1200 690" role="img" aria-labelledby="heading description">
+  <title id="heading">REF-D — selected discovery signal versus held-out evidence</title>
+  <desc id="description">28,672 distinct search hypotheses. Selected discovery p approximately 0.0000386654 but Bonferroni-adjusted p equals 1; Validation p 0.354 and Test p 0.809. No confirmatory replication.</desc>
+  <rect width="1200" height="690" fill="#0d1525"/>
+  <path d="M0 12 H1200" stroke="#34445c" stroke-width="2"/>
+  <g font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+    <text x="64" y="84" font-size="20" font-weight="700" letter-spacing="3" fill="#8cc5ef">REF–D  /  METHODOLOGY LAB</text>
+    <text x="64" y="150" font-size="43" font-weight="750" fill="#f7f9fe">A spectacular p-value.</text>
+    <text x="64" y="203" font-size="43" font-weight="750" fill="#f7f9fe">No replicated signal.</text>
+    <text x="66" y="248" font-size="19" fill="#aabbd2">128 keys · contexts 1–8 · blocks 32/64/128 · 28,672 distinct hypotheses</text>
+    <rect x="62" y="295" width="510" height="216" rx="17" fill="#172943" stroke="#335172" stroke-width="2"/>
+    <text x="94" y="344" font-size="20" fill="#b5d9fa" font-weight="700">SELECTED DISCOVERY</text>
+    <text x="94" y="414" font-size="51" fill="#f4ba73" font-weight="760">p ≈ 0.0000387</text>
+    <text x="94" y="457" font-size="20" fill="#cdd5e3">48/64 preferred · key 051 · h=7</text>
+    <rect x="608" y="295" width="530" height="216" rx="17" fill="#162a35" stroke="#315b63" stroke-width="2"/>
+    <text x="641" y="344" font-size="20" fill="#a2e6d5" font-weight="700">AFTER SEARCH CORRECTION</text>
+    <text x="640" y="414" font-size="55" fill="#9de0cf" font-weight="760">p = 1.0</text>
+    <text x="641" y="457" font-size="20" fill="#cdd5e3">Bonferroni · 28,672 hypotheses</text>
+    <path d="M580 403 L598 403" stroke="#8195af" stroke-width="3"/>
+    <path d="M592 394 L602 403 L592 412" fill="none" stroke="#8195af" stroke-width="3"/>
+    <rect x="62" y="540" width="1076" height="100" rx="13" fill="#151f32" stroke="#35455c" stroke-width="2"/>
+    <text x="94" y="577" font-size="19" font-weight="700" fill="#e7edf7">HELD-OUT REPLICATION</text>
+    <text x="94" y="612" font-size="22" fill="#ced9e7">Validation 34/64 <tspan fill="#9de0cf" font-weight="750">p≈0.354</tspan></text>
+    <text x="594" y="612" font-size="22" fill="#ced9e7">Test 29/64 <tspan fill="#9de0cf" font-weight="750">p≈0.809</tspan></text>
+    <text x="64" y="667" font-size="15" fill="#8296b1">Deterministic REF-D fixture · evidence of search selection, not external watermark attribution</text>
+  </g>
+</svg>

@@ -1,0 +1,755 @@
+{
+  "schema": "cohere/demo-storyboard@1",
+  "title": "COHERE project gallery: capsule projection, filtering, and catalog refresh",
+  "scenes": [
+    {
+      "id": "live-gallery",
+      "narration": "This is the COHERE project gallery, a static page with no build step. It renders one card for every entry in the committed catalog snapshot.",
+      "action": {
+        "kind": "browser",
+        "catalog": "live",
+        "steps": [
+          {
+            "op": "goto",
+            "path": "/"
+          },
+          {
+            "op": "scrollTo",
+            "selector": "#projects-title"
+          }
+        ]
+      },
+      "expect": [
+        {
+          "selector": ".project-card",
+          "countFromLiveCatalog": true
+        },
+        {
+          "selector": "#gallery-loading",
+          "visible": false
+        },
+        {
+          "selector": "#catalog-snapshot",
+          "includes": "Catalog snapshot of"
+        }
+      ],
+      "defended_by": [
+        "tests/browser/gallery.test.mjs::renders one card per entry of the committed catalog",
+        "tests/unit/catalog.test.mjs::the committed catalog, ledger, and assets validate"
+      ]
+    },
+    {
+      "id": "card-anatomy",
+      "narration": "The rest of the demo uses a fictional fixture catalog so it stays stable. A card shows the capsule hero image, kind, lifecycle status, summary, tags, and links to the demo, spec, tests, and repository.",
+      "action": {
+        "kind": "browser",
+        "steps": [
+          {
+            "op": "goto",
+            "path": "/"
+          },
+          {
+            "op": "scrollTo",
+            "selector": "[data-slug=\"aurora\"]"
+          }
+        ]
+      },
+      "expect": [
+        {
+          "selector": "[data-slug=\"aurora\"] .card-hero img",
+          "attr": "alt",
+          "equals": "Fixture hero image: layered teal waves on a dark blue field."
+        },
+        {
+          "selector": "[data-slug=\"aurora\"] .card-kind",
+          "text": "tool"
+        },
+        {
+          "selector": "[data-slug=\"aurora\"] .status",
+          "text": "Status: Active"
+        },
+        {
+          "selector": "[data-slug=\"aurora\"] .card-tag",
+          "texts": [
+            "browser",
+            "provenance",
+            "replay"
+          ]
+        },
+        {
+          "selector": "[data-slug=\"aurora\"] a[data-slot=\"demo\"]",
+          "attr": "href",
+          "equals": "https://github.com/example-org/aurora/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/demo/index.html"
+        },
+        {
+          "selector": "[data-slug=\"aurora\"] a[data-slot=\"tests\"]",
+          "attr": "aria-label",
+          "equals": "Tests: Replay test suite (npm test)"
+        },
+        {
+          "selector": "[data-slug=\"borealis\"] a[data-slot=\"demo\"]",
+          "attr": "href",
+          "equals": "https://example.org/borealis/demo"
+        },
+        {
+          "selector": "[data-slug=\"aurora\"] a[data-slot=\"repo\"]",
+          "attr": "href",
+          "equals": "https://github.com/example-org/aurora"
+        }
+      ],
+      "defended_by": [
+        "tests/browser/gallery.test.mjs::a full card shows hero, kind, status, tags, and slot links",
+        "tests/unit/gallery-core.test.mjs::slot links pin repository paths to the capsule commit and pass through https URLs",
+        "tests/unit/gallery-core.test.mjs::rendered cards escape capsule text and drop non-http links"
+      ]
+    },
+    {
+      "id": "honest-empty-slots",
+      "narration": "Absence is shown, not papered over. A project without a hero gets a plain monogram, and a slot the project did not fill reads No demo, No spec, or No tests instead of a link.",
+      "action": {
+        "kind": "browser",
+        "steps": [
+          {
+            "op": "goto",
+            "path": "/"
+          },
+          {
+            "op": "scrollTo",
+            "selector": "[data-slug=\"cinder\"]"
+          }
+        ]
+      },
+      "expect": [
+        {
+          "selector": "[data-slug=\"cinder\"] .card-link-missing",
+          "texts": [
+            "No demo",
+            "No spec",
+            "No tests"
+          ]
+        },
+        {
+          "selector": "[data-slug=\"cinder\"] .card-hero img",
+          "count": 0
+        },
+        {
+          "selector": "[data-slug=\"cinder\"] .card-monogram",
+          "text": "CW"
+        },
+        {
+          "selector": "[data-slug=\"borealis\"] .card-link-missing",
+          "texts": [
+            "No tests"
+          ]
+        }
+      ],
+      "defended_by": [
+        "tests/browser/gallery.test.mjs::missing hero and slots are shown as absent, not invented"
+      ]
+    },
+    {
+      "id": "provenance",
+      "narration": "Every card states where it came from: the commit of the project capsule it was built from, or that it is a hand-written bootstrap entry. Private repositories are labeled, and a snapshot line summarizes the catalog.",
+      "action": {
+        "kind": "browser",
+        "steps": [
+          {
+            "op": "goto",
+            "path": "/"
+          },
+          {
+            "op": "scrollTo",
+            "selector": ".catalog-snapshot"
+          }
+        ]
+      },
+      "expect": [
+        {
+          "selector": "[data-slug=\"aurora\"] .card-provenance",
+          "text": "Project capsule at aaaaaaa"
+        },
+        {
+          "selector": "[data-slug=\"aurora\"] .card-provenance a",
+          "attr": "href",
+          "equals": "https://github.com/example-org/aurora/commit/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "selector": "[data-slug=\"cinder\"] .card-provenance",
+          "text": "Bootstrap entry: this project has not published a capsule yet · Private repository: links need organization access"
+        },
+        {
+          "selector": "#catalog-snapshot",
+          "text": "Catalog snapshot of 2026-01-15: 4 from project capsules, 2 bootstrap entries awaiting a capsule."
+        }
+      ],
+      "defended_by": [
+        "tests/browser/gallery.test.mjs::cards and the snapshot line state provenance",
+        "tests/unit/gallery-core.test.mjs::snapshot summary counts capsule and bootstrap entries"
+      ]
+    },
+    {
+      "id": "filter-one-tag",
+      "narration": "Tags from all projects form a chip cloud with counts. Selecting provenance narrows the gallery to three of six projects and writes the filter into the address bar.",
+      "action": {
+        "kind": "browser",
+        "steps": [
+          {
+            "op": "goto",
+            "path": "/"
+          },
+          {
+            "op": "check",
+            "selector": "#tag-provenance"
+          }
+        ]
+      },
+      "expect": [
+        {
+          "selector": ".project-card",
+          "count": 3
+        },
+        {
+          "selector": "#result-count",
+          "text": "3 of 6 projects"
+        },
+        {
+          "url": "?tag=provenance"
+        },
+        {
+          "selector": "label[for=\"tag-provenance\"]",
+          "includes": "provenance3"
+        }
+      ],
+      "defended_by": [
+        "tests/browser/gallery.test.mjs::selecting a tag narrows the gallery and updates the count and URL",
+        "tests/unit/gallery-core.test.mjs::tag counts are alphabetical with per-tag totals"
+      ]
+    },
+    {
+      "id": "filter-all-tags",
+      "narration": "A second tag narrows further: a project must carry all selected tags. Only one project is tagged both provenance and browser.",
+      "action": {
+        "kind": "browser",
+        "steps": [
+          {
+            "op": "goto",
+            "path": "/?tag=provenance"
+          },
+          {
+            "op": "check",
+            "selector": "#tag-browser"
+          }
+        ]
+      },
+      "expect": [
+        {
+          "selector": ".card-title",
+          "texts": [
+            "Aurora Replay"
+          ]
+        },
+        {
+          "selector": "#result-count",
+          "text": "1 of 6 projects"
+        },
+        {
+          "url": "?tag=browser&tag=provenance"
+        }
+      ],
+      "defended_by": [
+        "tests/browser/gallery.test.mjs::multiple tags must all match",
+        "tests/unit/gallery-core.test.mjs::filtering requires every selected tag"
+      ]
+    },
+    {
+      "id": "no-match",
+      "narration": "When no project carries every selected tag, the gallery says so plainly and offers to clear the filters.",
+      "action": {
+        "kind": "browser",
+        "steps": [
+          {
+            "op": "goto",
+            "path": "/?tag=browser"
+          },
+          {
+            "op": "check",
+            "selector": "#tag-research"
+          }
+        ]
+      },
+      "expect": [
+        {
+          "selector": ".project-card",
+          "count": 0
+        },
+        {
+          "selector": "#empty-state",
+          "visible": true
+        },
+        {
+          "selector": "#empty-message",
+          "text": "No project matches all selected tags."
+        },
+        {
+          "selector": "#result-count",
+          "text": "0 of 6 projects"
+        }
+      ],
+      "defended_by": [
+        "tests/browser/gallery.test.mjs::no match shows an empty state that can clear the filters"
+      ]
+    },
+    {
+      "id": "clear-filters",
+      "narration": "Clearing the filters restores every project and resets the address.",
+      "action": {
+        "kind": "browser",
+        "steps": [
+          {
+            "op": "goto",
+            "path": "/?tag=browser&tag=research"
+          },
+          {
+            "op": "click",
+            "selector": "#empty-clear"
+          }
+        ]
+      },
+      "expect": [
+        {
+          "selector": ".project-card",
+          "count": 6
+        },
+        {
+          "selector": "#empty-state",
+          "visible": false
+        },
+        {
+          "url": ""
+        },
+        {
+          "selector": "#tag-cloud-items input:checked",
+          "count": 0
+        }
+      ],
+      "defended_by": [
+        "tests/browser/gallery.test.mjs::no match shows an empty state that can clear the filters"
+      ]
+    },
+    {
+      "id": "sort-by-name",
+      "narration": "Sorting is independent of filtering. By default cards are in curated order; here they are sorted by name.",
+      "action": {
+        "kind": "browser",
+        "steps": [
+          {
+            "op": "goto",
+            "path": "/"
+          },
+          {
+            "op": "select",
+            "selector": "#sort",
+            "value": "title"
+          }
+        ]
+      },
+      "expect": [
+        {
+          "selector": ".card-title",
+          "texts": [
+            "Atlas Archive",
+            "Aurora Replay",
+            "Borealis Proofs",
+            "Cinder Workbench",
+            "Delta Protocol",
+            "Ember Library"
+          ]
+        },
+        {
+          "url": "?sort=title"
+        }
+      ],
+      "defended_by": [
+        "tests/browser/gallery.test.mjs::sorting by name and by lifecycle reorders the cards",
+        "tests/unit/gallery-core.test.mjs::sorting supports curated order, name, and lifecycle"
+      ]
+    },
+    {
+      "id": "sort-by-lifecycle",
+      "narration": "Sorting by lifecycle groups projects by status: active, then migrating, seed, paused, and archived. Status is a lifecycle state, not a maturity score.",
+      "action": {
+        "kind": "browser",
+        "steps": [
+          {
+            "op": "goto",
+            "path": "/"
+          },
+          {
+            "op": "select",
+            "selector": "#sort",
+            "value": "status"
+          }
+        ]
+      },
+      "expect": [
+        {
+          "selector": ".card-title",
+          "texts": [
+            "Aurora Replay",
+            "Borealis Proofs",
+            "Cinder Workbench",
+            "Delta Protocol",
+            "Ember Library",
+            "Atlas Archive"
+          ]
+        },
+        {
+          "url": "?sort=status"
+        }
+      ],
+      "defended_by": [
+        "tests/browser/gallery.test.mjs::sorting by name and by lifecycle reorders the cards",
+        "tests/unit/gallery-core.test.mjs::sorting supports curated order, name, and lifecycle"
+      ]
+    },
+    {
+      "id": "shareable-url",
+      "narration": "Because filter and sort live in the URL, a link reopens the same view: this address loads already filtered to provenance and sorted by name.",
+      "action": {
+        "kind": "browser",
+        "steps": [
+          {
+            "op": "goto",
+            "path": "/?tag=provenance&sort=title"
+          }
+        ]
+      },
+      "expect": [
+        {
+          "selector": ".card-title",
+          "texts": [
+            "Aurora Replay",
+            "Borealis Proofs",
+            "Cinder Workbench"
+          ]
+        },
+        {
+          "selector": "#tag-provenance",
+          "checked": true
+        },
+        {
+          "selector": "#result-count",
+          "text": "3 of 6 projects"
+        }
+      ],
+      "defended_by": [
+        "tests/browser/gallery.test.mjs::a shared URL restores filter and sort",
+        "tests/unit/gallery-core.test.mjs::URL state round-trips and ignores unknown values"
+      ]
+    },
+    {
+      "id": "stale-link",
+      "narration": "A link that names a tag or sort order the catalog no longer has is ignored rather than leaving the gallery mysteriously empty.",
+      "action": {
+        "kind": "browser",
+        "steps": [
+          {
+            "op": "goto",
+            "path": "/?tag=retired-tag&sort=sideways"
+          }
+        ]
+      },
+      "expect": [
+        {
+          "selector": ".project-card",
+          "count": 6
+        },
+        {
+          "url": ""
+        }
+      ],
+      "defended_by": [
+        "tests/browser/gallery.test.mjs::unknown tags and sorts in a URL are dropped",
+        "tests/unit/gallery-core.test.mjs::URL state round-trips and ignores unknown values"
+      ]
+    },
+    {
+      "id": "mobile-filters",
+      "narration": "On a phone-sized screen the filter panel starts collapsed so the projects come first, and opens on demand.",
+      "action": {
+        "kind": "browser",
+        "viewport": {
+          "width": 390,
+          "height": 720
+        },
+        "steps": [
+          {
+            "op": "goto",
+            "path": "/"
+          },
+          {
+            "op": "scrollTo",
+            "selector": ".filters"
+          },
+          {
+            "op": "click",
+            "selector": ".filters summary"
+          }
+        ]
+      },
+      "expect": [
+        {
+          "selector": ".filter-body",
+          "visible": true
+        },
+        {
+          "selector": "#tag-provenance",
+          "count": 1
+        }
+      ],
+      "defended_by": [
+        "tests/browser/gallery.test.mjs::filters start collapsed on a narrow viewport and expand on demand"
+      ]
+    },
+    {
+      "id": "keyboard-filter",
+      "narration": "The gallery works from the keyboard. The first Tab reaches a skip link, and tag chips are real checkboxes: focus one and press Space to toggle it.",
+      "action": {
+        "kind": "browser",
+        "steps": [
+          {
+            "op": "goto",
+            "path": "/"
+          },
+          {
+            "op": "focus",
+            "selector": "#tag-agents"
+          },
+          {
+            "op": "press",
+            "key": "Space"
+          }
+        ]
+      },
+      "expect": [
+        {
+          "selector": "#tag-agents",
+          "checked": true
+        },
+        {
+          "selector": "#tag-agents",
+          "focused": true
+        },
+        {
+          "selector": ".card-title",
+          "texts": [
+            "Delta Protocol"
+          ]
+        },
+        {
+          "selector": ".skip-link",
+          "attr": "href",
+          "equals": "#projects-title"
+        }
+      ],
+      "defended_by": [
+        "tests/browser/gallery.test.mjs::tag chips are keyboard-operable checkboxes",
+        "tests/browser/gallery.test.mjs::the first Tab stop is a skip link to the projects",
+        "tests/browser/gallery.test.mjs::landmarks, labels, and live regions are present"
+      ]
+    },
+    {
+      "id": "catalog-unavailable",
+      "narration": "If the catalog cannot be loaded, the page says so and points to the organization on GitHub instead of showing an empty gallery.",
+      "action": {
+        "kind": "browser",
+        "catalog": "error",
+        "steps": [
+          {
+            "op": "goto",
+            "path": "/"
+          }
+        ]
+      },
+      "expect": [
+        {
+          "selector": "#gallery-error",
+          "visible": true
+        },
+        {
+          "selector": "#gallery-error",
+          "includes": "The project catalog could not be loaded."
+        },
+        {
+          "selector": ".gallery-controls",
+          "visible": false
+        },
+        {
+          "selector": ".project-card",
+          "count": 0
+        }
+      ],
+      "defended_by": [
+        "tests/browser/gallery.test.mjs::a failed catalog load shows an error notice"
+      ]
+    },
+    {
+      "id": "empty-catalog",
+      "narration": "An empty catalog is also stated honestly: no projects are published yet.",
+      "action": {
+        "kind": "browser",
+        "catalog": "empty",
+        "steps": [
+          {
+            "op": "goto",
+            "path": "/"
+          }
+        ]
+      },
+      "expect": [
+        {
+          "selector": "#empty-message",
+          "text": "No projects are published in the catalog yet."
+        },
+        {
+          "selector": "#result-count",
+          "text": "No projects"
+        },
+        {
+          "selector": "#empty-clear",
+          "visible": false
+        }
+      ],
+      "defended_by": [
+        "tests/browser/gallery.test.mjs::an empty catalog is stated as empty"
+      ]
+    },
+    {
+      "id": "validate-catalog",
+      "narration": "Behind the page, one command validates the committed catalog: every entry against the capsule schema, every published hero asset against its recorded hash, and the catalog against the ingestion ledger.",
+      "action": {
+        "kind": "command",
+        "run": [
+          "node",
+          "scripts/validate-catalog.mjs"
+        ]
+      },
+      "expect": {
+        "exitCode": 0,
+        "stdout": {
+          "includes": [
+            "catalog ok:"
+          ]
+        }
+      },
+      "defended_by": [
+        "tests/unit/catalog.test.mjs::the committed catalog, ledger, and assets validate",
+        "tests/unit/catalog.test.mjs::validation rejects malformed entries",
+        "tests/unit/schema.test.mjs::real-shaped capsules validate and malformed ones are rejected"
+      ]
+    },
+    {
+      "id": "ingest-capsules",
+      "narration": "New capsule versions arrive through one ingestion command, shown here on fixture repositories. A valid capsule replaces its entry; an invalid one is rejected with the reason; a missing or unreachable one keeps its previous entry untouched.",
+      "action": {
+        "kind": "command",
+        "setup": {
+          "copy": "demo/fixtures/ingest-catalog"
+        },
+        "run": [
+          "node",
+          "scripts/ingest-capsules.mjs",
+          "--transport",
+          "local",
+          "--ref",
+          "WORKTREE",
+          "--root",
+          "demo/fixtures/sources",
+          "--catalog-dir",
+          "{tmp}/catalog",
+          "--now",
+          "2026-01-15T12:00:00.000Z"
+        ]
+      },
+      "expect": {
+        "exitCode": 2,
+        "stdout": {
+          "includes": [
+            "capsule     example-org/aurora",
+            "invalid     example-org/borealis",
+            "$.status.state must be one of",
+            "no-capsule  example-org/cinder",
+            "unreachable example-org/delta",
+            "appended ledger.jsonl"
+          ]
+        }
+      },
+      "defended_by": [
+        "tests/unit/ingest.test.mjs::a valid capsule replaces its entry and publishes only the declared hero",
+        "tests/unit/ingest.test.mjs::invalid, missing, and unreachable capsules keep the previous entry",
+        "tests/unit/ingest.test.mjs::each write appends a ledger record and the result validates"
+      ]
+    },
+    {
+      "id": "detect-drift",
+      "narration": "The same command in check mode writes nothing and reports drift: here the fixture catalog is behind a capsule, so the check fails and names the refresh command.",
+      "action": {
+        "kind": "command",
+        "setup": {
+          "copy": "demo/fixtures/ingest-catalog"
+        },
+        "run": [
+          "node",
+          "scripts/ingest-capsules.mjs",
+          "--check",
+          "--transport",
+          "local",
+          "--ref",
+          "WORKTREE",
+          "--root",
+          "demo/fixtures/sources",
+          "--catalog-dir",
+          "{tmp}/catalog"
+        ]
+      },
+      "expect": {
+        "exitCode": 1,
+        "stdout": {
+          "includes": [
+            "DRIFT: the catalog snapshot is behind its sources",
+            "example-org/aurora: capsule content differs from the catalog entry",
+            "npm run catalog:refresh"
+          ]
+        }
+      },
+      "defended_by": [
+        "tests/unit/ingest.test.mjs::check mode reports drift without writing"
+      ]
+    },
+    {
+      "id": "detect-staleness",
+      "narration": "A second check measures the age of the last ingestion in the ledger. Asked about a date far in the future, it reports the snapshot as stale. That is the full feature set; anything not shown here is not claimed.",
+      "action": {
+        "kind": "command",
+        "run": [
+          "node",
+          "scripts/check-staleness.mjs",
+          "--now",
+          "2099-01-01T00:00:00.000Z"
+        ]
+      },
+      "expect": {
+        "exitCode": 1,
+        "stdout": {
+          "includes": [
+            "CATALOG SNAPSHOT IS STALE",
+            "npm run catalog:refresh"
+          ]
+        }
+      },
+      "defended_by": [
+        "tests/unit/staleness.test.mjs::a snapshot older than the limit is stale"
+      ]
+    }
+  ]
+}

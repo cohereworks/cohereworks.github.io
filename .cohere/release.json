@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "classification": "product",
+  "classificationNote": "The organization site and project gallery is software with a definable V1 scope; it reports no research findings of its own.",
+  "candidate": "1.0.0-rc.1",
+  "delivery": "public",
+  "deliveryNote": "Recorded as already decided: the repository is public and GitHub Pages serves it from main.",
+  "license": {
+    "status": "undecided",
+    "spdx": null,
+    "file": null,
+    "note": "Owner decision. Use an SPDX identifier, or LicenseRef-Proprietary for a private license."
+  }
+}

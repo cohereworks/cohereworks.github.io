@@ -2,7 +2,7 @@ name: site-ci
 
 on:
   push:
-    branches: [main]
+    branches: [main, "claude/**"]
   pull_request:
   workflow_dispatch:
 
@@ -18,4 +18,11 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps --only-shell chromium
+      # Catalog validation, unit tests, browser tests, and the demo storyboard replay.
       - run: npm test
+      # Owner decisions and snapshot age are reported here but never fail ordinary CI.
+      - run: python3 scripts/license_gate.py --warn
+      - run: node scripts/check-staleness.mjs --warn

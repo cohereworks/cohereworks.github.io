@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "demo fixture",
+  "generatedAt": "2026-01-15T12:00:00.000Z",
+  "note": "Fictional projects used by the demo storyboard and the browser tests. Not part of the published catalog.",
+  "projects": [
+    {
+      "order": 10,
+      "repository": "example-org/aurora",
+      "schemaVersion": 1,
+      "slug": "aurora",
+      "title": "Aurora Replay",
+      "summary": "Fixture project with every showcase slot filled: a hero image, a demo, a specification, and a test suite.",
+      "kind": "tool",
+      "status": {
+        "state": "active",
+        "label": "Active",
+        "detail": "Capture and replay are covered by tests.",
+        "source": "README.md"
+      },
+      "tags": [
+        "browser",
+        "provenance",
+        "replay"
+      ],
+      "hero": {
+        "kind": "ui-snapshot",
+        "path": ".cohere/site/assets/aurora.svg",
+        "alt": "Fixture hero image: layered teal waves on a dark blue field.",
+        "publicPath": "demo/fixtures/assets/aurora.svg",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "slots": {
+        "demo": {
+          "label": "Interactive replay viewer",
+          "path": "demo/index.html",
+          "kind": "html"
+        },
+        "spec": {
+          "label": "Replay contract",
+          "path": "docs/SPEC.md",
+          "kind": "spec"
+        },
+        "tests": {
+          "label": "Replay test suite",
+          "path": "tests/",
+          "kind": "suite",
+          "command": "npm test"
+        }
+      },
+      "source": {
+        "kind": "capsule",
+        "ref": "default-branch",
+        "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "capsuleSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "repositoryVisibility": "public"
+    },
+    {
+      "order": 20,
+      "repository": "example-org/borealis",
+      "schemaVersion": 1,
+      "slug": "borealis",
+      "title": "Borealis Proofs",
+      "summary": "Fixture research project with a demo hosted elsewhere and a specification, but no test slot.",
+      "kind": "research",
+      "status": {
+        "state": "active",
+        "label": "Active research",
+        "detail": "Early results; no executable test surface is claimed yet."
+      },
+      "tags": [
+        "formal-methods",
+        "provenance",
+        "research"
+      ],
+      "slots": {
+        "demo": {
+          "label": "Hosted walkthrough",
+          "url": "https://example.org/borealis/demo",
+          "kind": "html"
+        },
+        "spec": {
+          "label": "Research plan",
+          "path": "RESEARCH.md",
+          "kind": "research-plan"
+        }
+      },
+      "source": {
+        "kind": "capsule",
+        "ref": "default-branch",
+        "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "capsuleSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "repositoryVisibility": "public"
+    },
+    {
+      "order": 30,
+      "repository": "example-org/cinder",
+      "schemaVersion": 1,
+      "slug": "cinder",
+      "title": "Cinder Workbench",
+      "summary": "Fixture project that has not published a capsule and claims no showcase slots.",
+      "kind": "workbench",
+      "status": {
+        "state": "migrating",
+        "label": "Migrating",
+        "detail": "Canonical work is still being moved into the dedicated repository."
+      },
+      "tags": [
+        "provenance",
+        "workbench"
+      ],
+      "source": {
+        "kind": "bootstrap"
+      },
+      "repositoryVisibility": "private"
+    },
+    {
+      "order": 40,
+      "repository": "example-org/delta",
+      "schemaVersion": 1,
+      "slug": "delta",
+      "title": "Delta Protocol",
+      "summary": "Fixture seed project: a specification exists, nothing executable yet.",
+      "kind": "protocol",
+      "status": {
+        "state": "seed",
+        "label": "Seed"
+      },
+      "tags": [
+        "agents",
+        "protocol"
+      ],
+      "slots": {
+        "spec": {
+          "label": "Project statement",
+          "path": "README.md",
+          "kind": "overview"
+        }
+      },
+      "source": {
+        "kind": "bootstrap"
+      },
+      "repositoryVisibility": "unknown"
+    },
+    {
+      "order": 50,
+      "repository": "example-org/ember",
+      "schemaVersion": 1,
+      "slug": "ember",
+      "title": "Ember Library",
+      "summary": "Fixture paused library.",
+      "kind": "library",
+      "status": {
+        "state": "paused",
+        "label": "Paused",
+        "detail": "Intentionally inactive."
+      },
+      "tags": [
+        "browser",
+        "formal-methods"
+      ],
+      "slots": {
+        "tests": {
+          "label": "Unit tests",
+          "path": "tests/unit.test.js",
+          "kind": "test"
+        }
+      },
+      "source": {
+        "kind": "capsule",
+        "ref": "default-branch",
+        "commit": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "capsuleSha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      },
+      "repositoryVisibility": "public"
+    },
+    {
+      "order": 60,
+      "repository": "example-org/atlas",
+      "schemaVersion": 1,
+      "slug": "atlas",
+      "title": "Atlas Archive",
+      "summary": "Fixture archived infrastructure project.",
+      "kind": "infrastructure",
+      "status": {
+        "state": "archived",
+        "label": "Archived"
+      },
+      "tags": [
+        "replay",
+        "research"
+      ],
+      "slots": {
+        "spec": {
+          "label": "Final report",
+          "path": "REPORT.md",
+          "kind": "report"
+        }
+      },
+      "source": {
+        "kind": "capsule",
+        "ref": "default-branch",
+        "commit": "ffffffffffffffffffffffffffffffffffffffff",
+        "capsuleSha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "repositoryVisibility": "public"
+    }
+  ]
+}

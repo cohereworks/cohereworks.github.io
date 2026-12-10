@@ -1,8 +1,22 @@
 {
   "name": "cohereworks-site",
+  "version": "1.0.0-rc.1",
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node scripts/validate-catalog.mjs"
+    "start": "node scripts/serve.mjs 8080",
+    "test": "npm run validate && npm run test:unit && npm run test:browser",
+    "validate": "node scripts/validate-catalog.mjs && node scripts/snapshot-report.mjs --check",
+    "test:unit": "node --test tests/unit/*.test.mjs",
+    "test:browser": "node --test --test-concurrency=1 tests/browser/*.test.mjs tests/storyboard.test.mjs",
+    "catalog:refresh": "node scripts/ingest-capsules.mjs",
+    "catalog:check": "node scripts/ingest-capsules.mjs --check",
+    "catalog:report": "node scripts/snapshot-report.mjs",
+    "catalog:staleness": "node scripts/check-staleness.mjs",
+    "demo": "node demo/run.mjs",
+    "demo:record": "node demo/run.mjs --record"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
   }
 }

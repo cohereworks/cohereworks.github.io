@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "slug": "borealis",
+  "title": "Borealis Proofs",
+  "summary": "Fixture capsule that the site must reject: its status state is not in the contract vocabulary.",
+  "kind": "research",
+  "status": {
+    "state": "finished"
+  },
+  "tags": [
+    "research"
+  ]
+}

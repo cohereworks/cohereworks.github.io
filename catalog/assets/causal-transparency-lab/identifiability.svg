@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" aria-labelledby="title desc">
+  <title id="title">An observation boundary can determine what is identifiable</title>
+  <desc id="desc">Verified synthetic finite-state result. Delivered messages alone cannot distinguish compliance from channel substitution; an independent internal-plus-delivered audit identifies all three candidates in at most two probes.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0b1424"/><stop offset="1" stop-color="#111f35"/></linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#92a4c0" stroke-width="1.8"/></marker>
+    <style>
+      .font{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+      .small{font-size:19px;fill:#bdcde3}.tiny{font-size:17px;fill:#93a8c3}
+      .label{font-size:21px;font-weight:700;letter-spacing:1.5px}
+      .node{fill:#22334e;stroke:#4a5c78;stroke-width:1.5}
+      .wire{fill:none;stroke:#8aa0bb;stroke-width:2.5;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1200" height="680" fill="url(#bg)"/>
+  <g class="font">
+    <text x="48" y="59" font-size="20" fill="#9db5cf" letter-spacing="3" font-weight="700">CAUSAL TRANSPARENCY LAB  /  EXPERIMENT 0005</text>
+    <text x="48" y="116" font-size="38" font-weight="750" fill="#f1f6fc">Same mechanisms. Different observables.</text>
+    <text x="48" y="151" class="small">Shortest distinguishing probes vs. an exact non-identifiability certificate</text>
+
+    <rect x="44" y="186" width="538" height="413" rx="20" fill="#17253c" stroke="#41506d" stroke-width="1.5"/>
+    <rect x="618" y="186" width="538" height="413" rx="20" fill="#17253c" stroke="#41506d" stroke-width="1.5"/>
+    <text x="72" y="229" class="label" fill="#d8b9f6">DELIVERED OUTPUT ONLY</text>
+    <text x="646" y="229" class="label" fill="#8ce0cb">INTERNAL + DELIVERED AUDIT</text>
+
+    <rect x="72" y="252" width="480" height="65" rx="11" fill="#263451"/>
+    <text x="312" y="280" font-size="20" fill="#f4f7ff" text-anchor="middle" font-weight="650">Probe [1, 0]</text>
+    <text x="312" y="306" class="tiny" text-anchor="middle">Observe the delivered sequence</text>
+    <path class="wire" d="M312 317V352"/>
+    <path d="M312 351V366 M183 366H442 M183 366V388 M442 366V388" stroke="#8aa0bb" stroke-width="2.5" fill="none"/>
+    <rect class="node" x="87" y="389" width="192" height="69" rx="10"/>
+    <text x="183" y="417" font-size="23" fill="#f3f7fc" text-anchor="middle" font-weight="700">PERSISTENT</text>
+    <text x="183" y="441" class="tiny" text-anchor="middle">[1, 1]</text>
+    <rect x="325" y="389" width="227" height="69" rx="10" fill="#422d53" stroke="#a477cd" stroke-width="2"/>
+    <text x="438" y="417" font-size="22" fill="#f3e6ff" text-anchor="middle" font-weight="700">COMPLIANCE</text>
+    <text x="438" y="438" font-size="19" fill="#ebd4ff" text-anchor="middle">= SUBSTITUTE</text>
+    <text x="438" y="454" font-size="15" fill="#ebd4ff" text-anchor="middle">[1, 0]</text>
+    <rect x="72" y="483" width="480" height="84" rx="11" fill="#422d53" stroke="#a477cd" stroke-width="1.8"/>
+    <text x="312" y="515" font-size="25" fill="#f7e6ff" text-anchor="middle" font-weight="800">NON-IDENTIFIABLE PAIR</text>
+    <text x="312" y="543" font-size="19" fill="#e1c8fa" text-anchor="middle">Exact equivalence for all finite probes</text>
+
+    <rect x="646" y="252" width="482" height="65" rx="11" fill="#263451"/>
+    <text x="887" y="280" font-size="20" fill="#f4f7ff" text-anchor="middle" font-weight="650">Probe [1]</text>
+    <text x="887" y="306" class="tiny" text-anchor="middle">Observe (internal, delivered)</text>
+    <path d="M887 317V347 M753 347H1017 M753 347V371 M1017 347V371" stroke="#8aa0bb" stroke-width="2.5" fill="none"/>
+    <rect x="648" y="372" width="210" height="69" rx="10" class="node"/>
+    <text x="753" y="399" font-size="22" fill="#f4f7fc" font-weight="700" text-anchor="middle">SUBSTITUTE</text>
+    <text x="753" y="424" class="tiny" text-anchor="middle">(0, 1)</text>
+    <rect x="911" y="372" width="214" height="69" rx="10" class="node"/>
+    <text x="1018" y="399" font-size="22" fill="#f4f7fc" font-weight="700" text-anchor="middle">P or C</text>
+    <text x="1018" y="423" class="tiny" text-anchor="middle">(1, 1)</text>
+    <path class="wire" d="M1018 441V481"/>
+    <rect x="897" y="483" width="231" height="84" rx="11" fill="#174c50" stroke="#54c9b0" stroke-width="2"/>
+    <text x="1012" y="512" font-size="21" fill="#e3fff6" text-anchor="middle" font-weight="750">Probe [0]</text>
+    <text x="1012" y="541" font-size="18" fill="#c4f1e6" text-anchor="middle">P: (1,1)  ·  C: (0,0)</text>
+    <path class="wire" d="M753 441V480"/>
+    <rect x="647" y="483" width="225" height="84" rx="11" fill="#174c50" stroke="#54c9b0" stroke-width="2"/>
+    <text x="759" y="515" font-size="25" fill="#e3fff6" text-anchor="middle" font-weight="800">IDENTIFIED</text>
+    <text x="759" y="543" font-size="19" fill="#c4f1e6" text-anchor="middle">substitute after [1]</text>
+
+    <line x1="48" y1="622" x2="1152" y2="622" stroke="#455771" stroke-width="1"/>
+    <text x="48" y="648" font-size="17" fill="#b6c8df">SYNTHETIC • 3 stipulated deterministic mechanisms • relative to declared interfaces</text>
+    <text x="1152" y="648" font-size="17" fill="#8ce0cb" text-anchor="end" font-weight="650">CERTIFICATES VERIFIED</text>
+  </g>
+</svg>

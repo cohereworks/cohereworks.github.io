@@ -1,0 +1,32 @@
+name: Capsule staleness
+
+# The catalog is a snapshot of capsules that change in other repositories.
+# Weekly (and on demand) this checks the snapshot against its sources and its age.
+# It runs with the default read-only token, which can read only public
+# repositories: capsules in private repositories are reported as unreachable
+# here and are covered by the age limit plus the manual refresh in the README.
+# It never writes to the repository.
+on:
+  schedule:
+    - cron: "23 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: blacksmith-2vcpu-ubuntu-2404
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: Drift against reachable capsule sources
+        run: node scripts/ingest-capsules.mjs --check
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Age of the last ingestion
+        if: always()
+        run: node scripts/check-staleness.mjs --max-age-days 45

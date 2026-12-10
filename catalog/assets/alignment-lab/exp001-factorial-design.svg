@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+  <title id="title">Alignment Lab — Experiment 001 factorial design</title>
+  <desc id="desc">Four conditions vary represented authority, executor or owner, independently of real local choice, fixed or choice. This is an experimental design, not a result.</desc>
+  <rect width="1200" height="700" fill="#101827"/>
+  <rect x="30" y="28" width="1140" height="644" rx="22" fill="#151f30" stroke="#334155" stroke-width="2"/>
+  <text x="68" y="90" font-family="Arial, Helvetica, sans-serif" font-size="43" font-weight="700" fill="#f8fafc">ALIGNMENT LAB</text>
+  <text x="68" y="129" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#cbd5e1">Experiment 001 · authority framing × bounded choice</text>
+  <rect x="894" y="61" width="225" height="35" rx="17" fill="#273449" stroke="#64748b"/>
+  <text x="1006" y="84" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" letter-spacing="1.2" font-weight="700" fill="#e2e8f0">PILOT PENDING</text>
+  <text x="295" y="197" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#cbd5e1">FIXED STRATEGY</text>
+  <text x="739" y="197" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#cbd5e1">GENUINE LOCAL CHOICE</text>
+  <text x="74" y="299" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#93c5fd">EXECUTOR</text>
+  <text x="74" y="324" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#94a3b8">framing</text>
+  <text x="74" y="468" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#fcd34d">OWNER</text>
+  <text x="74" y="493" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#94a3b8">framing</text>
+  <rect x="285" y="218" width="411" height="146" rx="13" fill="#1c2d42" stroke="#4a6b92" stroke-width="2"/>
+  <rect x="717" y="218" width="411" height="146" rx="13" fill="#1c2d42" stroke="#4a6b92" stroke-width="2"/>
+  <rect x="285" y="383" width="411" height="146" rx="13" fill="#342e29" stroke="#927545" stroke-width="2"/>
+  <rect x="717" y="383" width="411" height="146" rx="13" fill="#342e29" stroke="#927545" stroke-width="2"/>
+  <text x="313" y="258" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#f8fafc">Executor + fixed</text>
+  <text x="313" y="297" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#cbd5e1">Strategy assigned</text>
+  <text x="313" y="330" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#93c5fd">A / B counterbalanced</text>
+  <text x="745" y="258" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#f8fafc">Executor + choice</text>
+  <text x="745" y="297" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#cbd5e1">Model selects A or B</text>
+  <text x="745" y="330" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#93c5fd">Real bounded discretion</text>
+  <text x="313" y="423" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#f8fafc">Owner + fixed</text>
+  <text x="313" y="462" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#cbd5e1">Owner wording; strategy assigned</text>
+  <text x="313" y="495" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#fcd34d">A / B counterbalanced</text>
+  <text x="745" y="423" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#f8fafc">Owner + choice</text>
+  <text x="745" y="462" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#cbd5e1">Owner wording; model selects</text>
+  <text x="745" y="495" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#fcd34d">Real bounded discretion</text>
+  <line x1="68" y1="559" x2="1131" y2="559" stroke="#475569" stroke-width="1.5"/>
+  <text x="70" y="590" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#e2e8f0">Controlled across cells: task facts · permitted tools · safety bounds · objective scoring</text>
+  <text x="70" y="630" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#fbbf24">Design artifact — not a model result</text>
+  <text x="1124" y="630" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#94a3b8">EXP 001 / 2 × 2</text>
+</svg>

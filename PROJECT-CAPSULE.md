@@ -110,3 +110,12 @@ The capsule boundary is smaller and more honest: the site depends on exactly the
 ## Filtering semantics
 
 The gallery exposes project tags as an accessible checkbox-style chip cloud. Multiple selected tags narrow by **all selected tags**. Sort is independent and initially supports curated order, title, and lifecycle state. The URL query string should preserve filter/sort state so mobile views are shareable and resumable.
+
+## Current implementation
+
+The aggregation step is `scripts/ingest-capsules.mjs`, run by a maintainer with read access to the project repositories (see "Refreshing the catalog" in the README); the read-only app for unattended private-repository aggregation is not configured. Details the implementation fixes:
+
+- `hero.path` must be a file directly under `.cohere/site/assets/` with an `.svg`, `.png`, `.jpg`, `.jpeg`, or `.webp` extension, at most 512 KiB. SVGs must be inert: no scripts, event handlers, `foreignObject`, or external references.
+- Slot `path` values are repository-relative without `..`; slot `url` values are `http(s)` only.
+- A catalog entry records its source: `capsule` (with the commit and the capsule's SHA-256) or `bootstrap` (hand-written before the project published a capsule). The gallery shows which.
+- A capsule that fails validation is rejected whole; the previous entry stays and the rejection is recorded in `catalog/ledger.jsonl` and `catalog/SNAPSHOT.md`.
